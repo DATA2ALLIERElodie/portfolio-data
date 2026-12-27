@@ -92,64 +92,164 @@ h2 {
 }
 .project a:hover {color:#9A6548}
 
-/* Section des publications PDF */
+/* Présentation éditoriale des études sous forme de livres */
 .publications {
-  margin-top:70px;
+  margin-top:76px;
+  padding-top:8px;
 }
 .publications-intro {
   max-width:800px;
-  margin-bottom:30px;
+  margin-bottom:34px;
 }
 .books {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-  gap:25px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:34px;
 }
-.book {
+.book-card {
+  display:grid;
+  grid-template-columns:minmax(135px,190px) 1fr;
+  align-items:center;
+  gap:25px;
+  padding:27px;
   background:#fff;
   border:1px solid #E5DCD4;
-  border-top:3px solid var(--copper);
   border-radius:5px;
-  padding:25px;
+  min-width:0;
 }
-.book h3 {
+.book-stage {
+  min-height:270px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  perspective:900px;
+  background:linear-gradient(145deg,#F5F0EA,#EAE1D8);
+  border-radius:3px;
+  overflow:hidden;
+}
+.book-cover {
+  position:relative;
+  width:142px;
+  height:218px;
+  padding:22px 15px 17px 19px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  color:var(--ivory);
+  background:var(--navy);
+  border:1px solid rgba(217,163,131,.8);
+  box-shadow:9px 10px 18px rgba(20,25,35,.23), inset 5px 0 7px rgba(0,0,0,.18);
+  transform:rotateY(-9deg) rotateZ(-1deg);
+  transform-style:preserve-3d;
+  text-decoration:none;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.book-cover::before {
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:0;
+  width:8px;
+  background:linear-gradient(90deg,rgba(0,0,0,.36),rgba(255,255,255,.09));
+  border-right:1px solid rgba(217,163,131,.45);
+}
+.book-cover::after {
+  content:"";
+  position:absolute;
+  left:13px;
+  right:10px;
+  top:12px;
+  bottom:12px;
+  border:1px solid rgba(217,163,131,.62);
+  pointer-events:none;
+}
+.book-cover:hover {
+  transform:rotateY(0) translateY(-5px);
+  box-shadow:13px 15px 24px rgba(20,25,35,.25);
+}
+.cover-kicker {
+  color:var(--copper);
+  font-size:7px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  text-align:center;
+  line-height:1.5;
+  position:relative;
+  z-index:1;
+}
+.cover-title {
+  color:var(--ivory);
+  font-family:Georgia,serif;
+  font-size:17px;
+  line-height:1.18;
+  text-align:center;
+  font-weight:normal;
+  position:relative;
+  z-index:1;
+  overflow-wrap:anywhere;
+}
+.cover-subtitle {
+  color:#E9D8CB;
+  font-family:Georgia,serif;
+  font-size:8px;
+  line-height:1.4;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+.cover-author {
+  color:var(--copper);
+  font-size:8px;
+  letter-spacing:1.5px;
+  text-align:center;
+  text-transform:uppercase;
+  position:relative;
+  z-index:1;
+}
+.book-cover.retail {
+  background:linear-gradient(150deg,#102A52 0%,#07162F 100%);
+}
+.book-cover.press {
+  background:linear-gradient(150deg,#26374B 0%,#101C2D 100%);
+}
+.book-cover.press .cover-title {font-size:15px}
+.book-info h3 {
   color:var(--navy);
   font-family:Georgia,serif;
-  font-size:22px;
+  font-size:21px;
   font-weight:normal;
+  line-height:1.25;
   margin:0 0 12px;
 }
-.book p {
-  font-size:14px;
-  min-height:65px;
+.book-info p {
+  font-size:13px;
+  margin:0 0 15px;
 }
-.book-reader {
-  width:100%;
-  height:480px;
-  border:1px solid #D9CEC4;
-  background:#F0EAE3;
-  margin-top:15px;
-}
-.book-reader iframe {
-  display:block;
-  width:100%;
-  height:100%;
-  border:0;
+.book-meta {
+  color:#76685E;
+  font-size:11px;
+  margin-bottom:15px;
 }
 .book-link {
   display:inline-block;
-  margin-top:14px;
+  padding:9px 13px;
   color:var(--navy);
-  font-weight:bold;
+  border:1px solid var(--copper);
   text-decoration:none;
-  border-bottom:1px solid var(--copper);
-}
-.book-link:hover {color:#9A6548}
-.pdf-notice {
   font-size:12px;
-  color:#6E6259;
-  margin-top:12px;
-  line-height:1.5;
+  font-weight:bold;
+  transition:background .2s ease,color .2s ease;
+}
+.book-link:hover {
+  background:var(--navy);
+  color:var(--ivory);
+}
+.pdf-note {
+  margin-top:9px;
+  color:#82766D;
+  font-size:10px;
+  line-height:1.45;
 }
 .note {
   margin-top:45px;
@@ -167,17 +267,27 @@ footer {
 }
 footer span {color:var(--copper)}
 
-@media(max-width:600px) {
+@media(max-width:850px) {
+  .books {grid-template-columns:1fr}
+  .book-card {grid-template-columns:170px 1fr}
+}
+@media(max-width:520px) {
   header {padding:55px 20px}
   main {padding:38px 18px}
-  .book-reader {height:400px}
   .project {padding:22px}
+  .book-card {
+    grid-template-columns:1fr;
+    gap:18px;
+    padding:20px;
+  }
+  .book-stage {min-height:250px}
+  .book-cover {width:150px;height:225px}
+  .book-info {text-align:center}
 }
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="eyebrow">Élodie Coléon · Portfolio professionnel</div>
   <h1>Portfolio Data & Réalisations</h1>
@@ -185,7 +295,6 @@ footer span {color:var(--copper)}
 </header>
 
 <main>
-
 <section class="intro">
 <h2>Portfolio data et réalisations</h2>
 <p>Découvrez une sélection de projets concrets illustrant l'application de la rigueur analytique au service de la prise de décision. De l'extraction SQL complexe aux pipelines de données en <strong>Python</strong>, en passant par la modélisation statistique et la visualisation interactive, chaque réalisation témoigne d'une méthodologie structurée alliant précision technique et clarté éditoriale. Pour mes prestations d'accompagnement ou mes publications littéraires, consultez les pages dédiées.</p>
@@ -193,7 +302,6 @@ footer span {color:var(--copper)}
 
 <section>
 <h2>Projets et applications</h2>
-
 <div class="projects">
 
 <article class="project">
@@ -224,60 +332,44 @@ footer span {color:var(--copper)}
 </section>
 
 <section class="publications">
-
 <h2>Études et publications</h2>
-
-<p class="publications-intro">
-Une sélection de travaux d'analyse et d'études présentés sous forme de documents consultables directement depuis ce portfolio.
-</p>
+<p class="publications-intro">Une sélection de travaux d'analyse et d'études présentés sous forme de livres numériques, à feuilleter et à consulter directement.</p>
 
 <div class="books">
 
-<article class="book">
-<h3>Analyse exploratoire de données – Online Retail</h3>
-
-<p>
-Étude exploratoire d'un jeu de données transactionnelles de vente au détail. Le travail mobilise Python et ses bibliothèques d'analyse pour examiner les données, les tendances commerciales et les comportements d'achat.
-</p>
-
-<div class="book-reader">
-<iframe
-src="online_retail.pdf#toolbar=0&navpanes=0"
-title="Lecture du rapport Online Retail"
-loading="lazy">
-</iframe>
-</div>
-
-<a class="book-link" href="online_retail.pdf" target="_blank" rel="noopener">
-Ouvrir le document dans un nouvel onglet →
+<article class="book-card">
+<div class="book-stage">
+<a class="book-cover retail" href="online_retail.pdf" target="_blank" rel="noopener" aria-label="Ouvrir le rapport Online Retail">
+<span class="cover-kicker">Étude de données · Python</span>
+<span class="cover-title">ONLINE<br>RETAIL</span>
+<span class="cover-subtitle">Analyse exploratoire<br>des transactions commerciales</span>
+<span class="cover-author">Élodie Coléon</span>
 </a>
-
-<div class="pdf-notice">
-Document PDF consultable dans le lecteur intégré. L'affichage dépend du navigateur utilisé.
+</div>
+<div class="book-info">
+<h3>Analyse exploratoire de données – Online Retail</h3>
+<p>Étude exploratoire d'un jeu de données transactionnelles de vente au détail. Le travail mobilise Python et ses bibliothèques d'analyse pour examiner les données, les tendances commerciales et les comportements d'achat.</p>
+<div class="book-meta">Rapport d'analyse · Python · Pandas · NumPy</div>
+<a class="book-link" href="online_retail.pdf" target="_blank" rel="noopener">Ouvrir le livre →</a>
+<div class="pdf-note">Lecture du document PDF dans un nouvel onglet.</div>
 </div>
 </article>
 
-<article class="book">
-<h3>Presse internationale et image de la France</h3>
-
-<p>
-Mémoire consacré à l'analyse de la presse internationale et à la perception de la France à travers les médias. Une étude comparative des traitements médiatiques et des représentations.
-</p>
-
-<div class="book-reader">
-<iframe
-src="M%C3%A9moire_presse_internationale_France(1).pdf#toolbar=0&navpanes=0"
-title="Lecture du mémoire sur la presse internationale"
-loading="lazy">
-</iframe>
-</div>
-
-<a class="book-link" href="M%C3%A9moire_presse_internationale_France(1).pdf" target="_blank" rel="noopener">
-Ouvrir le document dans un nouvel onglet →
+<article class="book-card">
+<div class="book-stage">
+<a class="book-cover press" href="M%C3%A9moire_presse_internationale_France(1).pdf" target="_blank" rel="noopener" aria-label="Ouvrir le mémoire sur la presse internationale">
+<span class="cover-kicker">Média · Géopolitique · Image</span>
+<span class="cover-title">PRESSE<br>INTERNATIONALE</span>
+<span class="cover-subtitle">La France à l'épreuve<br>des regards médiatiques</span>
+<span class="cover-author">Élodie Coléon</span>
 </a>
-
-<div class="pdf-notice">
-Document PDF consultable dans le lecteur intégré. L'affichage dépend du navigateur utilisé.
+</div>
+<div class="book-info">
+<h3>Presse internationale et image de la France</h3>
+<p>Mémoire consacré à l'analyse de la presse internationale et à la perception de la France à travers les médias. Une étude comparative des traitements médiatiques et des représentations.</p>
+<div class="book-meta">Mémoire d'étude · Analyse comparative · Médias</div>
+<a class="book-link" href="M%C3%A9moire_presse_internationale_France(1).pdf" target="_blank" rel="noopener">Ouvrir le livre →</a>
+<div class="pdf-note">Lecture du document PDF dans un nouvel onglet.</div>
 </div>
 </article>
 
@@ -287,16 +379,10 @@ Document PDF consultable dans le lecteur intégré. L'affichage dépend du navig
 <div class="note">
 <strong>Note méthodologique :</strong> les réalisations présentées correspondent à des travaux de nature différente : études, prototypes et applications interactives. Le contexte et les limites propres à chaque projet doivent être pris en compte dans leur interprétation.
 </div>
-
 </main>
 
 <footer>
 ÉLODIE COLÉON · <span>Portfolio Data</span>
-</footer>
-
-</body>
-</html>
-
 </footer>
 </body>
 </html>
