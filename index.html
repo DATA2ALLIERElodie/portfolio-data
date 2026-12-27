@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfolio Data | Élodie Coléon</title>
 <meta name="description" content="Portfolio professionnel d'Élodie Coléon : analyse de données, modélisation, cartographie et aide à la décision.">
+
 <style>
 :root {
   --navy:#0A1F44;
@@ -90,6 +91,66 @@ h2 {
   border-bottom:1px solid var(--copper);
 }
 .project a:hover {color:#9A6548}
+
+/* Section des publications PDF */
+.publications {
+  margin-top:70px;
+}
+.publications-intro {
+  max-width:800px;
+  margin-bottom:30px;
+}
+.books {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:25px;
+}
+.book {
+  background:#fff;
+  border:1px solid #E5DCD4;
+  border-top:3px solid var(--copper);
+  border-radius:5px;
+  padding:25px;
+}
+.book h3 {
+  color:var(--navy);
+  font-family:Georgia,serif;
+  font-size:22px;
+  font-weight:normal;
+  margin:0 0 12px;
+}
+.book p {
+  font-size:14px;
+  min-height:65px;
+}
+.book-reader {
+  width:100%;
+  height:480px;
+  border:1px solid #D9CEC4;
+  background:#F0EAE3;
+  margin-top:15px;
+}
+.book-reader iframe {
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+}
+.book-link {
+  display:inline-block;
+  margin-top:14px;
+  color:var(--navy);
+  font-weight:bold;
+  text-decoration:none;
+  border-bottom:1px solid var(--copper);
+}
+.book-link:hover {color:#9A6548}
+.pdf-notice {
+  font-size:12px;
+  color:#6E6259;
+  margin-top:12px;
+  line-height:1.5;
+}
 .note {
   margin-top:45px;
   padding:20px;
@@ -105,9 +166,18 @@ footer {
   font-size:12px;
 }
 footer span {color:var(--copper)}
+
+@media(max-width:600px) {
+  header {padding:55px 20px}
+  main {padding:38px 18px}
+  .book-reader {height:400px}
+  .project {padding:22px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <div class="eyebrow">Élodie Coléon · Portfolio professionnel</div>
   <h1>Portfolio Data & Réalisations</h1>
@@ -115,6 +185,7 @@ footer span {color:var(--copper)}
 </header>
 
 <main>
+
 <section class="intro">
 <h2>Portfolio data et réalisations</h2>
 <p>Découvrez une sélection de projets concrets illustrant l'application de la rigueur analytique au service de la prise de décision. De l'extraction SQL complexe aux pipelines de données en <strong>Python</strong>, en passant par la modélisation statistique et la visualisation interactive, chaque réalisation témoigne d'une méthodologie structurée alliant précision technique et clarté éditoriale. Pour mes prestations d'accompagnement ou mes publications littéraires, consultez les pages dédiées.</p>
@@ -122,30 +193,92 @@ footer span {color:var(--copper)}
 
 <section>
 <h2>Projets et applications</h2>
+
 <div class="projects">
 
 <article class="project">
 <h3>Observatoire du vieillissement de l'Allier</h3>
 <p>Observatoire territorial consacré aux évolutions démographiques et au vieillissement de la population, avec indicateurs, analyses et repères historiques.</p>
-<a href="Allier_observatoire_vieillissement_interactif_Elodie_Coleon(1).html" target="_blank">Consulter le projet →</a>
+<a href="Allier_observatoire_vieillissement_interactif_Elodie_Coleon(1).html" target="_blank" rel="noopener">Consulter le projet →</a>
 </article>
 
 <article class="project">
 <h3>QSE Performance Cockpit</h3>
 <p>Prototype de tableau de bord interactif dédié au suivi de la performance QSE, avec filtres, indicateurs et visualisations. Les données utilisées sont fictives.</p>
-<a href="QSE_Performance_Cockpit_Interactif_Corrige(1).html" target="_blank">Consulter le projet →</a>
+<a href="QSE_Performance_Cockpit_Interactif_Corrige(1).html" target="_blank" rel="noopener">Consulter le projet →</a>
 </article>
 
 <article class="project">
 <h3>Cartographie de la méthanisation dans l'Allier</h3>
 <p>Cartographie territoriale des unités et projets de méthanisation, avec distinction des statuts et informations disponibles.</p>
-<a href="Carte_methanisation_Allier_2026_corrigee.html" target="_blank">Consulter le projet →</a>
+<a href="Carte_methanisation_Allier_2026_corrigee.html" target="_blank" rel="noopener">Consulter le projet →</a>
 </article>
 
 <article class="project">
 <h3>Carte interactive des déserts médicaux de l'Allier</h3>
 <p>Exploration cartographique des disparités territoriales de l'offre de soins et de la répartition médicale dans l'Allier.</p>
-<a href="carte_interactive_allier%20(1).html" target="_blank">Consulter le projet →</a>
+<a href="carte_interactive_allier%20(1).html" target="_blank" rel="noopener">Consulter le projet →</a>
+</article>
+
+</div>
+</section>
+
+<section class="publications">
+
+<h2>Études et publications</h2>
+
+<p class="publications-intro">
+Une sélection de travaux d'analyse et d'études présentés sous forme de documents consultables directement depuis ce portfolio.
+</p>
+
+<div class="books">
+
+<article class="book">
+<h3>Analyse exploratoire de données – Online Retail</h3>
+
+<p>
+Étude exploratoire d'un jeu de données transactionnelles de vente au détail. Le travail mobilise Python et ses bibliothèques d'analyse pour examiner les données, les tendances commerciales et les comportements d'achat.
+</p>
+
+<div class="book-reader">
+<iframe
+src="online_retail.pdf#toolbar=0&navpanes=0"
+title="Lecture du rapport Online Retail"
+loading="lazy">
+</iframe>
+</div>
+
+<a class="book-link" href="online_retail.pdf" target="_blank" rel="noopener">
+Ouvrir le document dans un nouvel onglet →
+</a>
+
+<div class="pdf-notice">
+Document PDF consultable dans le lecteur intégré. L'affichage dépend du navigateur utilisé.
+</div>
+</article>
+
+<article class="book">
+<h3>Presse internationale et image de la France</h3>
+
+<p>
+Mémoire consacré à l'analyse de la presse internationale et à la perception de la France à travers les médias. Une étude comparative des traitements médiatiques et des représentations.
+</p>
+
+<div class="book-reader">
+<iframe
+src="M%C3%A9moire_presse_internationale_France(1).pdf#toolbar=0&navpanes=0"
+title="Lecture du mémoire sur la presse internationale"
+loading="lazy">
+</iframe>
+</div>
+
+<a class="book-link" href="M%C3%A9moire_presse_internationale_France(1).pdf" target="_blank" rel="noopener">
+Ouvrir le document dans un nouvel onglet →
+</a>
+
+<div class="pdf-notice">
+Document PDF consultable dans le lecteur intégré. L'affichage dépend du navigateur utilisé.
+</div>
 </article>
 
 </div>
@@ -154,11 +287,13 @@ footer span {color:var(--copper)}
 <div class="note">
 <strong>Note méthodologique :</strong> les réalisations présentées correspondent à des travaux de nature différente : études, prototypes et applications interactives. Le contexte et les limites propres à chaque projet doivent être pris en compte dans leur interprétation.
 </div>
+
 </main>
 
 <footer>
 ÉLODIE COLÉON · <span>Portfolio Data</span>
 </footer>
+
 </body>
 </html>
 
