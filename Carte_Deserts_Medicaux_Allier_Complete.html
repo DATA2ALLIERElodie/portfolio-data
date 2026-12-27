@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Carte et Données Médicales - 2e Circonscription de l'Allier</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial, sans-serif; background: white; margin: 0; padding: 0; }
+        h1 { text-align: center; color: #003366; margin: 20px; }
+        #map { height: 600px; margin: 20px; border: 1px solid #ccc; }
+        #search-container { text-align: center; margin-bottom: 10px; }
+        #commune-select { padding: 5px; font-size: 16px; }
+        #pieChart { width: 400px; height: 400px; margin: 0 auto; }
+        footer { text-align: center; font-size: 10px; color: #888; margin: 20px 0; }
+    </style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Zones Médicales – 2e Circonscription de l’Allier</h1>
+    <div id="search-container">
+        <label for="commune-select">Rechercher une commune :</label>
+        <select id="commune-select">
+            <option value="">-- Choisissez une commune --</option>
+        </select>
+    </div>
+    <div id="map"></div>
+    <div id="pieChart">
+        <canvas id="myPieChart"></canvas>
+    </div>
+    <footer>© Élodie</footer>
+
+    <script>
+        const map = L.map('map').setView([46.35, 2.6], 9);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        fetch('communes.geojson')
+            .then(response => response.json())
+            .then(data => {
+                const layer = L.geoJSON(data, {
+                    onEachFeature: function (feature, layer) {
+                        if (feature.properties && feature.properties.nom) {
+                            layer.bindPopup(feature.properties.nom);
+                        }
+                    }
+                }).addTo(map);
+
+                const select = document.getElementById('commune-select');
+                data.features.forEach(feature => {
+                    const opt = document.createElement('option');
+                    opt.value = feature.properties.nom;
+                    opt.textContent = feature.properties.nom;
+                    select.appendChild(opt);
+                });
+
+                select.addEventListener('change', () => {
+                    const selected = select.value;
+                    const targetFeature = data.features.find(f => f.properties.nom === selected);
+                    if (targetFeature) {
+                        const bounds = L.geoJSON(targetFeature).getBounds();
+                        map.fitBounds(bounds);
+                    }
+                });
+            });
+
+        const pieData = {
+            labels: ['ZAC', 'ZIP'],
+            datasets: [{
+                label: 'Répartition des Zones',
+                data: [38, 26],
+                backgroundColor: ['#003366', '#6699cc']
+            }]
+        };
+
+        const pieConfig = {
+            type: 'pie',
+            data: pieData,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        };
+
+        const myPieChart = new Chart(
+            document.getElementById('myPieChart'),
+            pieConfig
+        );
+    </script>
+</body>
+</html>

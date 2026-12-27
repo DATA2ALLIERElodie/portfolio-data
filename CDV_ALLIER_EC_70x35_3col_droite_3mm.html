@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Outil étiquettes – Version Élodie C. / CDV Allier – 2025 -->
+  <!-- Développement original : EC -->
+  <meta charset="UTF-8">
+  <title>CDV ALLIER EC – Étiquettes 70×35 mm (3 colonnes, +3mm droite)</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f8;
+      color: #222;
+    }
+    header {
+      background: #1f2937;
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+    }
+    header p {
+      margin: 0;
+      font-size: 12px;
+      opacity: 0.8;
+    }
+    .container {
+      padding: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .panel {
+      background: #fff;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .panel h2 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+    }
+    label {
+      font-size: 13px;
+    }
+    input[type="file"],
+    select,
+    input[type="text"] {
+      font-size: 13px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      border: 1px solid #d1d5db;
+    }
+    input[type="text"] {
+      min-width: 220px;
+    }
+    button {
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      background: #2563eb;
+      color: #fff;
+    }
+    button.secondary {
+      background: #6b7280;
+    }
+    button.small {
+      font-size: 11px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #374151;
+    }
+    button.small.used {
+      background: #fecaca;
+      color: #7f1d1d;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    .stats {
+      font-size: 12px;
+      color: #4b5563;
+      margin-top: 6px;
+    }
+    .list {
+      max-height: 60vh;
+      overflow: auto;
+      padding-right: 4px;
+    }
+    .card {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px 0;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 13px;
+    }
+    .card:last-child {
+      border-bottom: none;
+    }
+    .card input[type="checkbox"] {
+      margin-top: 4px;
+    }
+    .addr-main {
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .addr-lines {
+      margin-top: 2px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: #eef2ff;
+      color: #3730a3;
+      margin-left: 2px;
+    }
+    .badge.used {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    
+    
+.label {
+  width: 70mm;
+  height: 35mm;
+  padding: 3mm 3mm;
+  margin: 0;
+  font-size: 10pt;
+  border: none;
+}
+
+    .label p {
+      margin: 0;
+      line-height: 1.3;
+    }
+    .label .civilite {
+      font-weight: 500;
+    }
+    .label .nom {
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    
+    
+      #printArea, #printArea * {
+        visibility: visible;
+      }
+      
+      .label {
+        border: none;
+      }
+    }
+
+      #printArea, #printArea * {
+        visibility: visible;
+      }
+      
+      .label {
+        border: none;
+      }
+    }
+  
+    #printArea {
+      /* zone utilisée uniquement pour l'impression */
+      display: none;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+      }
+      #printArea {
+        display: block;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="no-print">
+    <h1>CDV ALLIER EC – Étiquettes de vœux</h1>
+    <p>CSV local &nbsp;•&nbsp; Filtre par catégorie &nbsp;•&nbsp; Recherche &nbsp;•&nbsp; Sélection &amp; impression &nbsp;•&nbsp; Mémorisation et masquage des adresses utilisées</p>
+  </header>
+
+  <div class="container">
+    <div style="text-align:right; font-size:11px; color:#9ca3af; margin-top:8px;" class="no-print">
+      Outil CDV – développement : <strong>Élodie C.</strong>
+    </div>
+
+    <div class="panel no-print">
+      <h2>1. Charger le fichier CSV</h2>
+      <div class="controls">
+        <label>
+          Fichier CSV :
+          <input type="file" id="fileInput" accept=".csv">
+        </label>
+        <span style="font-size:12px; color:#6b7280;">
+          Utiliser le fichier <strong>base_circo2_allier_master_sans_NPAI.csv</strong>
+        </span>
+      </div>
+      <div id="loadStatus" class="stats"></div>
+    </div>
+
+    <div class="panel no-print">
+      <h2>2. Filtrer, rechercher &amp; sélectionner</h2>
+      <div class="controls" style="margin-bottom:8px;">
+        <label>
+          Catégorie :
+          <select id="categoryFilter">
+            <option value="">Toutes les catégories</option>
+          </select>
+        </label>
+        <label>
+          Recherche :
+          <input type="text" id="searchInput" placeholder="Nom, commune, adresse...">
+        </label>
+        <label>
+          <input type="checkbox" id="hideUsed">
+          Masquer les adresses déjà utilisées
+        </label>
+        <button id="selectAllBtn" class="secondary" disabled>Tout cocher (liste filtrée)</button>
+        <button id="clearSelectionBtn" class="secondary" disabled>Tout décocher (liste filtrée)</button>
+      </div>
+      <div id="listStats" class="stats"></div>
+      <div id="listContainer" class="list"></div>
+    </div>
+
+    <div class="panel no-print">
+      <h2>3. Imprimer</h2>
+      <div class="controls">
+        <button id="printBtn" disabled>Imprimer les étiquettes sélectionnées</button>
+        <span style="font-size:12px; color:#6b7280;">
+          Les adresses imprimées ou marquées comme utilisées pourront être <strong>masquées</strong> avec la case ci-dessus.
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div id="printArea"></div>
+
+  <script>
+    // Signature interne : EC_2025_CDV_Allier
+    const TOOL_SIGNATURE_EC_2025 = 'EC_2025_CDV_Allier';
+
+
+    let allRecords = [];
+    let visibleRecords = [];
+    let selectedKeys = new Set();
+    let usedKeys = new Set();
+    let allRecordsByKey = {};
+
+    const STORAGE_KEY = "cdv_allier_ec_used_keys_v1";
+
+    const fileInput = document.getElementById("fileInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const searchInput = document.getElementById("searchInput");
+    const hideUsedCheckbox = document.getElementById("hideUsed");
+    const listContainer = document.getElementById("listContainer");
+    const loadStatus = document.getElementById("loadStatus");
+    const listStats = document.getElementById("listStats");
+    const selectAllBtn = document.getElementById("selectAllBtn");
+    const clearSelectionBtn = document.getElementById("clearSelectionBtn");
+    const printBtn = document.getElementById("printBtn");
+    const printArea = document.getElementById("printArea");
+
+    function loadUsedKeys() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          usedKeys = new Set(arr);
+        }
+      } catch (e) {
+        console.warn("Impossible de charger les clés utilisées :", e);
+      }
+    }
+
+    function saveUsedKeys() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(usedKeys)));
+      } catch (e) {
+        console.warn("Impossible d’enregistrer les clés utilisées :", e);
+      }
+    }
+
+    function normalizeHeader(h) {
+      return h
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+    }
+
+    function detectDelimiter(firstLine) {
+      const countComma = (firstLine.match(/,/g) || []).length;
+      const countSemi = (firstLine.match(/;/g) || []).length;
+      return countSemi > countComma ? ";" : ",";
+    }
+
+    function parseCSV(text) {
+      text = text.replace(/\r\n/g, "\n");
+      const lines = text.split("\n").filter(l => l.trim() !== "");
+      if (lines.length === 0) return [];
+
+      const delimiter = detectDelimiter(lines[0]);
+
+      function parseLine(line) {
+        const result = [];
+        let current = "";
+        let inQuotes = false;
+
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i+1] === '"') {
+              current += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === delimiter && !inQuotes) {
+            result.push(current);
+            current = "";
+          } else {
+            current += ch;
+          }
+        }
+        result.push(current);
+        return result;
+      }
+
+      const headerRow = parseLine(lines[0]);
+      const headerMap = {};
+      headerRow.forEach((h, idx) => {
+        headerMap[normalizeHeader(h)] = idx;
+      });
+
+      function getCell(row, keys) {
+        for (const k of keys) {
+          const idx = headerMap[k];
+          if (idx != null && idx < row.length) {
+            return (row[idx] || "").trim();
+          }
+        }
+        return "";
+      }
+
+      const records = [];
+      for (let i = 1; i < lines.length; i++) {
+        const row = parseLine(lines[i]);
+        if (row.every(c => c.trim() === "")) continue;
+
+        const civilite = getCell(row, ["civilite"]);
+        const raison_sociale = getCell(row, ["raisonsociale","raison_sociale","nom","denomination","denominationusuelleetablissement","denominationunitelegale"]);
+        const categorie = getCell(row, ["categorie","type"]);
+        const adresse_ligne_1 = getCell(row, ["adresseligne1","adresse_ligne_1","adresse","voie","adresse1"]);
+        const adresse_ligne_2 = getCell(row, ["adresseligne2","adresse_ligne_2","complementadresse","complement"]);
+        const code_postal = getCell(row, ["codepostal","cp","code_postal"]);
+        const commune = getCell(row, ["commune","ville"]);
+
+        if (!raison_sociale && !adresse_ligne_1 && !code_postal && !commune) continue;
+
+        records.push({
+          civilite: civilite || "",
+          raison_sociale: raison_sociale || "",
+          categorie: categorie || "",
+          adresse_ligne_1: adresse_ligne_1 || "",
+          adresse_ligne_2: adresse_ligne_2 || "",
+          code_postal: code_postal || "",
+          commune: commune || ""
+        });
+      }
+
+      return records;
+    }
+
+    function makeKey(rec) {
+      const f = s => (s || "").toUpperCase().replace(/\s+/g, "").replace(/['’.]/g,"");
+      return f(rec.raison_sociale) + "|" + f(rec.adresse_ligne_1) + "|" + (rec.code_postal || "") + "|" + f(rec.commune);
+    }
+
+    function applyFilters() {
+      const cat = categoryFilter.value;
+      const hideUsed = hideUsedCheckbox.checked;
+      const q = (searchInput.value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+      visibleRecords = allRecords.filter(r => {
+        if (cat && r.categorie !== cat) return false;
+        if (hideUsed && usedKeys.has(r._key)) return false;
+
+        if (q) {
+          const blob = (
+            (r.raison_sociale || "") + " " +
+            (r.civilite || "") + " " +
+            (r.adresse_ligne_1 || "") + " " +
+            (r.adresse_ligne_2 || "") + " " +
+            (r.code_postal || "") + " " +
+            (r.commune || "")
+          ).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+          if (!blob.includes(q)) return false;
+        }
+
+        return true;
+      });
+
+      renderList();
+    }
+
+    function renderCategories() {
+      const cats = Array.from(new Set(allRecords.map(r => r.categorie).filter(c => c && c.trim() !== ""))).sort();
+      categoryFilter.innerHTML = '<option value="">Toutes les catégories</option>';
+      for (const c of cats) {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        categoryFilter.appendChild(opt);
+      }
+    }
+
+    function renderList() {
+      let html = "";
+      for (const rec of visibleRecords) {
+        const checked = selectedKeys.has(rec._key) ? "checked" : "";
+        const isUsed = usedKeys.has(rec._key);
+        const usedBadge = isUsed ? `<span class="badge used">Déjà utilisée</span>` : "";
+        const usedBtnClass = isUsed ? "small used" : "small";
+        const usedBtnLabel = isUsed ? "Déjà envoyée (cliquer pour réafficher)" : "Marquer comme utilisée";
+        html += `
+          <div class="card">
+            <input type="checkbox" class="rowCheck" data-key="${rec._key}" ${checked}>
+            <div style="flex:1;">
+              <div class="addr-main">
+                <span>${rec.raison_sociale ? escapeHtml(rec.raison_sociale) : "<em>(Sans raison sociale)</em>"}</span>
+                ${rec.categorie ? `<span class="badge">${escapeHtml(rec.categorie)}</span>` : ""}
+                ${usedBadge}
+                <button type="button" class="markUsedBtn ${usedBtnClass}" data-key="${rec._key}">${usedBtnLabel}</button>
+              </div>
+              <div class="addr-lines">
+                ${rec.civilite ? `<div>${escapeHtml(rec.civilite)}</div>` : ""}
+                ${rec.adresse_ligne_1 ? `<div>${escapeHtml(rec.adresse_ligne_1)}</div>` : ""}
+                ${rec.adresse_ligne_2 ? `<div>${escapeHtml(rec.adresse_ligne_2)}</div>` : ""}
+                ${(rec.code_postal || rec.commune) ? `<div>${escapeHtml(rec.code_postal || "")} ${escapeHtml(rec.commune || "")}</div>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      listContainer.innerHTML = html;
+
+      const total = allRecords.length;
+      const vis = visibleRecords.length;
+      const sel = Array.from(selectedKeys).filter(k => allRecordsByKey[k]).length;
+      listStats.textContent = `${vis} adresses affichées (sur ${total}) – ${sel} sélectionnées.`;
+
+      const checkboxes = listContainer.querySelectorAll(".rowCheck");
+      checkboxes.forEach(cb => {
+        cb.addEventListener("change", (e) => {
+          const key = e.target.getAttribute("data-key");
+          if (e.target.checked) {
+            selectedKeys.add(key);
+          } else {
+            selectedKeys.delete(key);
+          }
+          updateButtonsState();
+          updateStats();
+        });
+      });
+
+      const markBtns = listContainer.querySelectorAll(".markUsedBtn");
+      markBtns.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const key = e.target.getAttribute("data-key");
+          if (usedKeys.has(key)) {
+            usedKeys.delete(key);
+          } else {
+            usedKeys.add(key);
+          }
+          saveUsedKeys();
+          applyFilters();
+        });
+      });
+
+      updateButtonsState();
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = allRecords.length;
+      const vis = visibleRecords.length;
+      const sel = Array.from(selectedKeys).filter(k => allRecordsByKey[k]).length;
+      listStats.textContent = `${vis} adresses affichées (sur ${total}) – ${sel} sélectionnées.`;
+    }
+
+    function updateButtonsState() {
+      const hasData = allRecords.length > 0;
+      const hasVisible = visibleRecords.length > 0;
+      const anySelected = Array.from(selectedKeys).some(k => allRecordsByKey[k]);
+
+      selectAllBtn.disabled = !hasVisible;
+      clearSelectionBtn.disabled = !hasVisible;
+      printBtn.disabled = !anySelected;
+    }
+
+    function escapeHtml(str) {
+      return (str || "").replace(/[&<>"']/g, function(m) {
+        return ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        })[m];
+      });
+    }
+
+    function handleSelectAll() {
+      for (const rec of visibleRecords) {
+        selectedKeys.add(rec._key);
+      }
+      renderList();
+    }
+
+    function handleClearSelection() {
+      for (const rec of visibleRecords) {
+        selectedKeys.delete(rec._key);
+      }
+      renderList();
+    }
+
+    function handlePrint() {
+      const selectedRecords = allRecords.filter(r => selectedKeys.has(r._key));
+      if (selectedRecords.length === 0) {
+        alert("Aucune étiquette sélectionnée.");
+        return;
+      }
+
+      let html = "";
+      for (const rec of selectedRecords) {
+        html += `
+          <div class="label">
+            ${rec.civilite ? `<p class="civilite">${escapeHtml(rec.civilite)}</p>` : ""}
+            <p class="nom">${escapeHtml(rec.raison_sociale || "")}</p>
+            ${rec.adresse_ligne_1 ? `<p>${escapeHtml(rec.adresse_ligne_1)}</p>` : ""}
+            ${rec.adresse_ligne_2 ? `<p>${escapeHtml(rec.adresse_ligne_2)}</p>` : ""}
+            <p>${escapeHtml(rec.code_postal || "")} ${escapeHtml(rec.commune || "")}</p>
+          </div>
+        `;
+      }
+      printArea.innerHTML = html;
+
+      for (const rec of selectedRecords) {
+        usedKeys.add(rec._key);
+      }
+      saveUsedKeys();
+      applyFilters();
+      window.print();
+    }
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          loadStatus.textContent = "Chargement et analyse du CSV…";
+          const text = ev.target.result;
+          const recs = parseCSV(text);
+          allRecords = recs.map(r => {
+            const rec = { ...r };
+            rec._key = makeKey(rec);
+            return rec;
+          });
+          allRecordsByKey = {};
+          allRecords.forEach(r => { allRecordsByKey[r._key] = r; });
+
+          loadUsedKeys();
+          renderCategories();
+          categoryFilter.value = "";
+          hideUsedCheckbox.checked = false;
+          searchInput.value = "";
+          selectedKeys = new Set();
+          applyFilters();
+          loadStatus.textContent = `CSV chargé : ${allRecords.length} adresses.`;
+        } catch (err) {
+          console.error(err);
+          loadStatus.textContent = "Erreur lors de la lecture du fichier.";
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+    });
+
+    categoryFilter.addEventListener("change", applyFilters);
+    hideUsedCheckbox.addEventListener("change", applyFilters);
+    searchInput.addEventListener("input", () => {
+      applyFilters();
+    });
+    selectAllBtn.addEventListener("click", handleSelectAll);
+    clearSelectionBtn.addEventListener("click", handleClearSelection);
+    printBtn.addEventListener("click", handlePrint);
+  </script>
+</body>
+</html>
+
+<style>
+@media print {
+  @page { size: A4; margin: 0mm; }
+  #printArea {
+    display: grid !important;
+    grid-template-columns: repeat(3, 70mm);
+    grid-auto-rows: 35mm;
+    gap: 0mm;
+    align-content: start;
+    justify-content: start;
+    margin-left: 3mm; /* Décalage de 3 mm vers la droite */
+  }
+  .label {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+</style>

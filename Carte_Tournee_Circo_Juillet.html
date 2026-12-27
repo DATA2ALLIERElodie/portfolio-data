@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_2428f071395ac5a755fa3cb7aa40ff72 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+            </style>
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_2428f071395ac5a755fa3cb7aa40ff72" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_2428f071395ac5a755fa3cb7aa40ff72 = L.map(
+                "map_2428f071395ac5a755fa3cb7aa40ff72",
+                {
+                    center: [46.4, 2.8],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 9,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c7f4e295f45758403790801fcb6ffaec = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "Data by \u0026copy; \u003ca href=\"http://openstreetmap.org\"\u003eOpenStreetMap\u003c/a\u003e, under \u003ca href=\"http://www.openstreetmap.org/copyright\"\u003eODbL\u003c/a\u003e.", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var marker_8e5dbe7e3e44af97e95c0e2b6d40bd6a = L.marker(
+                [46.3409, 2.6021],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_06a97ed76020587eb2556ef733792d5f = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_8e5dbe7e3e44af97e95c0e2b6d40bd6a.setIcon(icon_06a97ed76020587eb2556ef733792d5f);
+        
+    
+        var popup_3d6167ace687b51376f2631e8ceecd3c = L.popup({"maxWidth": "100%"});
+
+        
+            var html_486f58d2c9dbfeb973006ac1ae90a8c8 = $(`<div id="html_486f58d2c9dbfeb973006ac1ae90a8c8" style="width: 100.0%; height: 100.0%;">Montluçon</div>`)[0];
+            popup_3d6167ace687b51376f2631e8ceecd3c.setContent(html_486f58d2c9dbfeb973006ac1ae90a8c8);
+        
+
+        marker_8e5dbe7e3e44af97e95c0e2b6d40bd6a.bindPopup(popup_3d6167ace687b51376f2631e8ceecd3c)
+        ;
+
+        
+    
+    
+            marker_8e5dbe7e3e44af97e95c0e2b6d40bd6a.bindTooltip(
+                `<div>
+                     Montluçon
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_0cd5cc49e2dcff74a4f7edc7085eb68e = L.marker(
+                [46.3497, 2.6234],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_18ca4b8466ae05fe6ff0cb2be41f491b = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_0cd5cc49e2dcff74a4f7edc7085eb68e.setIcon(icon_18ca4b8466ae05fe6ff0cb2be41f491b);
+        
+    
+        var popup_a9cf1244d1f9d4b6486d1ad1a220c197 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_296b4d67d955bf7abe253dbd7bd9e3c7 = $(`<div id="html_296b4d67d955bf7abe253dbd7bd9e3c7" style="width: 100.0%; height: 100.0%;">Désertines</div>`)[0];
+            popup_a9cf1244d1f9d4b6486d1ad1a220c197.setContent(html_296b4d67d955bf7abe253dbd7bd9e3c7);
+        
+
+        marker_0cd5cc49e2dcff74a4f7edc7085eb68e.bindPopup(popup_a9cf1244d1f9d4b6486d1ad1a220c197)
+        ;
+
+        
+    
+    
+            marker_0cd5cc49e2dcff74a4f7edc7085eb68e.bindTooltip(
+                `<div>
+                     Désertines
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_b6a79ecc86715beb0dd38cd113aa83b7 = L.marker(
+                [46.3514, 2.5622],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_516f2524b26f31f4d928e475171980b3 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_b6a79ecc86715beb0dd38cd113aa83b7.setIcon(icon_516f2524b26f31f4d928e475171980b3);
+        
+    
+        var popup_37f0478970cee5c72421cbd425d9a145 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_04262120e1ca265867f91a7a6ea1d662 = $(`<div id="html_04262120e1ca265867f91a7a6ea1d662" style="width: 100.0%; height: 100.0%;">Domérat</div>`)[0];
+            popup_37f0478970cee5c72421cbd425d9a145.setContent(html_04262120e1ca265867f91a7a6ea1d662);
+        
+
+        marker_b6a79ecc86715beb0dd38cd113aa83b7.bindPopup(popup_37f0478970cee5c72421cbd425d9a145)
+        ;
+
+        
+    
+    
+            marker_b6a79ecc86715beb0dd38cd113aa83b7.bindTooltip(
+                `<div>
+                     Domérat
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_df3c733689d77d1cf2500ef35b171fa2 = L.marker(
+                [46.3132, 2.5551],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_d53d761d7fd81df3dcb48cce694e2644 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_df3c733689d77d1cf2500ef35b171fa2.setIcon(icon_d53d761d7fd81df3dcb48cce694e2644);
+        
+    
+        var popup_01193dfc81aa162567999600ae81bb73 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_cd0af51e95b9b7abed5655dd6223b0a2 = $(`<div id="html_cd0af51e95b9b7abed5655dd6223b0a2" style="width: 100.0%; height: 100.0%;">Prémilhat</div>`)[0];
+            popup_01193dfc81aa162567999600ae81bb73.setContent(html_cd0af51e95b9b7abed5655dd6223b0a2);
+        
+
+        marker_df3c733689d77d1cf2500ef35b171fa2.bindPopup(popup_01193dfc81aa162567999600ae81bb73)
+        ;
+
+        
+    
+    
+            marker_df3c733689d77d1cf2500ef35b171fa2.bindTooltip(
+                `<div>
+                     Prémilhat
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_ae37eb46c453716b6156c3090757c351 = L.marker(
+                [46.2994, 2.584],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_3940f6e5c1f2163f6b75d243f791f74c = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_ae37eb46c453716b6156c3090757c351.setIcon(icon_3940f6e5c1f2163f6b75d243f791f74c);
+        
+    
+        var popup_3469f7aa1fb67843c7b24c250e9e0a33 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_fbbb56484aaee0c3f32d3fec6bebbddc = $(`<div id="html_fbbb56484aaee0c3f32d3fec6bebbddc" style="width: 100.0%; height: 100.0%;">Lavault-Sainte-Anne</div>`)[0];
+            popup_3469f7aa1fb67843c7b24c250e9e0a33.setContent(html_fbbb56484aaee0c3f32d3fec6bebbddc);
+        
+
+        marker_ae37eb46c453716b6156c3090757c351.bindPopup(popup_3469f7aa1fb67843c7b24c250e9e0a33)
+        ;
+
+        
+    
+    
+            marker_ae37eb46c453716b6156c3090757c351.bindTooltip(
+                `<div>
+                     Lavault-Sainte-Anne
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_5cf3203df165b73f47a552d4c094bd2e = L.marker(
+                [46.3647, 2.4789],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_803c2c9e5e4602e8fbe684db68e8d861 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_5cf3203df165b73f47a552d4c094bd2e.setIcon(icon_803c2c9e5e4602e8fbe684db68e8d861);
+        
+    
+        var popup_27cd86127eae05e8bb6d4b18b88fe293 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_75d626df0904307ddf032f148a2362dc = $(`<div id="html_75d626df0904307ddf032f148a2362dc" style="width: 100.0%; height: 100.0%;">Huriel</div>`)[0];
+            popup_27cd86127eae05e8bb6d4b18b88fe293.setContent(html_75d626df0904307ddf032f148a2362dc);
+        
+
+        marker_5cf3203df165b73f47a552d4c094bd2e.bindPopup(popup_27cd86127eae05e8bb6d4b18b88fe293)
+        ;
+
+        
+    
+    
+            marker_5cf3203df165b73f47a552d4c094bd2e.bindTooltip(
+                `<div>
+                     Huriel
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_9a6db8f604371483f4ae2fe9afaedfa8 = L.marker(
+                [46.3692, 2.5],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_2a8953e5ca920704a2973eebfbae77d5 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_9a6db8f604371483f4ae2fe9afaedfa8.setIcon(icon_2a8953e5ca920704a2973eebfbae77d5);
+        
+    
+        var popup_d0541329e28f0ff9f3b21d47da55ea6b = L.popup({"maxWidth": "100%"});
+
+        
+            var html_b23d5ab8802f88afc8237ea82c06772e = $(`<div id="html_b23d5ab8802f88afc8237ea82c06772e" style="width: 100.0%; height: 100.0%;">Archignat</div>`)[0];
+            popup_d0541329e28f0ff9f3b21d47da55ea6b.setContent(html_b23d5ab8802f88afc8237ea82c06772e);
+        
+
+        marker_9a6db8f604371483f4ae2fe9afaedfa8.bindPopup(popup_d0541329e28f0ff9f3b21d47da55ea6b)
+        ;
+
+        
+    
+    
+            marker_9a6db8f604371483f4ae2fe9afaedfa8.bindTooltip(
+                `<div>
+                     Archignat
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_a5f96abd486240b89e95cbb2d50109cb = L.marker(
+                [46.3296, 2.5113],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_035aaff0387271727af63c7d0bd0bf01 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_a5f96abd486240b89e95cbb2d50109cb.setIcon(icon_035aaff0387271727af63c7d0bd0bf01);
+        
+    
+        var popup_1607b625966fff0748dce678d6d20feb = L.popup({"maxWidth": "100%"});
+
+        
+            var html_4a2389578383e2a785278e04891846ff = $(`<div id="html_4a2389578383e2a785278e04891846ff" style="width: 100.0%; height: 100.0%;">Quinssaines</div>`)[0];
+            popup_1607b625966fff0748dce678d6d20feb.setContent(html_4a2389578383e2a785278e04891846ff);
+        
+
+        marker_a5f96abd486240b89e95cbb2d50109cb.bindPopup(popup_1607b625966fff0748dce678d6d20feb)
+        ;
+
+        
+    
+    
+            marker_a5f96abd486240b89e95cbb2d50109cb.bindTooltip(
+                `<div>
+                     Quinssaines
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_11243264572be583456d15e010c48d54 = L.marker(
+                [46.3573, 2.4605],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_0adfd368b09290d608e96a1f2bee6e1d = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_11243264572be583456d15e010c48d54.setIcon(icon_0adfd368b09290d608e96a1f2bee6e1d);
+        
+    
+        var popup_998ab1674769f85af35864839a9e2ab6 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_de060129a0a49dccfeeac842dabce56a = $(`<div id="html_de060129a0a49dccfeeac842dabce56a" style="width: 100.0%; height: 100.0%;">Saint-Martinien</div>`)[0];
+            popup_998ab1674769f85af35864839a9e2ab6.setContent(html_de060129a0a49dccfeeac842dabce56a);
+        
+
+        marker_11243264572be583456d15e010c48d54.bindPopup(popup_998ab1674769f85af35864839a9e2ab6)
+        ;
+
+        
+    
+    
+            marker_11243264572be583456d15e010c48d54.bindTooltip(
+                `<div>
+                     Saint-Martinien
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_197086689463130a2ab877715a49bb3e = L.marker(
+                [46.6121, 2.7775],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_7988647898646c7ebfd59b9b200c2ea8 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_197086689463130a2ab877715a49bb3e.setIcon(icon_7988647898646c7ebfd59b9b200c2ea8);
+        
+    
+        var popup_afd9cdfaeccb5b5baaf7216728f32167 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_8dc5a9fd37700b013838d21d9d70b08b = $(`<div id="html_8dc5a9fd37700b013838d21d9d70b08b" style="width: 100.0%; height: 100.0%;">Vallon-en-Sully</div>`)[0];
+            popup_afd9cdfaeccb5b5baaf7216728f32167.setContent(html_8dc5a9fd37700b013838d21d9d70b08b);
+        
+
+        marker_197086689463130a2ab877715a49bb3e.bindPopup(popup_afd9cdfaeccb5b5baaf7216728f32167)
+        ;
+
+        
+    
+    
+            marker_197086689463130a2ab877715a49bb3e.bindTooltip(
+                `<div>
+                     Vallon-en-Sully
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_f01ce537dddf1dea0b8b070313f321dc = L.marker(
+                [46.1726, 2.6825],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_6845fc1c8130f1f19492f0e3c1c0b3fa = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_f01ce537dddf1dea0b8b070313f321dc.setIcon(icon_6845fc1c8130f1f19492f0e3c1c0b3fa);
+        
+    
+        var popup_3125a509de10466365be9d0dd4f29a4b = L.popup({"maxWidth": "100%"});
+
+        
+            var html_2d8074035f66be1c7f100a491a5dce1d = $(`<div id="html_2d8074035f66be1c7f100a491a5dce1d" style="width: 100.0%; height: 100.0%;">Marcillat-en-Combraille</div>`)[0];
+            popup_3125a509de10466365be9d0dd4f29a4b.setContent(html_2d8074035f66be1c7f100a491a5dce1d);
+        
+
+        marker_f01ce537dddf1dea0b8b070313f321dc.bindPopup(popup_3125a509de10466365be9d0dd4f29a4b)
+        ;
+
+        
+    
+    
+            marker_f01ce537dddf1dea0b8b070313f321dc.bindTooltip(
+                `<div>
+                     Marcillat-en-Combraille
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_be57e6b229116816f315dfe8a729190d = L.marker(
+                [46.5679, 2.6839],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_002420b8000713cb6efe1ac392f7976c = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_be57e6b229116816f315dfe8a729190d.setIcon(icon_002420b8000713cb6efe1ac392f7976c);
+        
+    
+        var popup_4bc8aa01397ad5da7a4fc5721383437b = L.popup({"maxWidth": "100%"});
+
+        
+            var html_eb8673f9c32d5a788bd555777535385b = $(`<div id="html_eb8673f9c32d5a788bd555777535385b" style="width: 100.0%; height: 100.0%;">Hérisson</div>`)[0];
+            popup_4bc8aa01397ad5da7a4fc5721383437b.setContent(html_eb8673f9c32d5a788bd555777535385b);
+        
+
+        marker_be57e6b229116816f315dfe8a729190d.bindPopup(popup_4bc8aa01397ad5da7a4fc5721383437b)
+        ;
+
+        
+    
+    
+            marker_be57e6b229116816f315dfe8a729190d.bindTooltip(
+                `<div>
+                     Hérisson
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_99d09f13b1040b5198567effb1b54cc2 = L.marker(
+                [46.3232, 2.9197],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_bcadcaf29559c613adfea75b77a62bdc = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_99d09f13b1040b5198567effb1b54cc2.setIcon(icon_bcadcaf29559c613adfea75b77a62bdc);
+        
+    
+        var popup_0761bf91f468d1ee315e83cea579638d = L.popup({"maxWidth": "100%"});
+
+        
+            var html_d2d87520eae0a126aa6db6532cdc6b50 = $(`<div id="html_d2d87520eae0a126aa6db6532cdc6b50" style="width: 100.0%; height: 100.0%;">Montmarault</div>`)[0];
+            popup_0761bf91f468d1ee315e83cea579638d.setContent(html_d2d87520eae0a126aa6db6532cdc6b50);
+        
+
+        marker_99d09f13b1040b5198567effb1b54cc2.bindPopup(popup_0761bf91f468d1ee315e83cea579638d)
+        ;
+
+        
+    
+    
+            marker_99d09f13b1040b5198567effb1b54cc2.bindTooltip(
+                `<div>
+                     Montmarault
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_6c6d3352270be4bcfd97c2dcaf5faacb = L.marker(
+                [46.4603, 2.8035],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_e8dfeb923f69a5b8b36added73cf3202 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_6c6d3352270be4bcfd97c2dcaf5faacb.setIcon(icon_e8dfeb923f69a5b8b36added73cf3202);
+        
+    
+        var popup_db06499d5914f499a5ce9da0e201e1e6 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_87c6739e372f4fae5f83cc86e2163ad0 = $(`<div id="html_87c6739e372f4fae5f83cc86e2163ad0" style="width: 100.0%; height: 100.0%;">Cosne-d'Allier</div>`)[0];
+            popup_db06499d5914f499a5ce9da0e201e1e6.setContent(html_87c6739e372f4fae5f83cc86e2163ad0);
+        
+
+        marker_6c6d3352270be4bcfd97c2dcaf5faacb.bindPopup(popup_db06499d5914f499a5ce9da0e201e1e6)
+        ;
+
+        
+    
+    
+            marker_6c6d3352270be4bcfd97c2dcaf5faacb.bindTooltip(
+                `<div>
+                     Cosne-d'Allier
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_5eb6d46aa3d6c298052c366d46cfc3bd = L.marker(
+                [46.2874, 2.6867],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_b970c416d52c1a069f9c17066ba1cb1f = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_5eb6d46aa3d6c298052c366d46cfc3bd.setIcon(icon_b970c416d52c1a069f9c17066ba1cb1f);
+        
+    
+        var popup_34761cd0d48bf6028bdbb3c107da8f9c = L.popup({"maxWidth": "100%"});
+
+        
+            var html_2da8d1d68894837d90d3ede9a4501f24 = $(`<div id="html_2da8d1d68894837d90d3ede9a4501f24" style="width: 100.0%; height: 100.0%;">Doyet</div>`)[0];
+            popup_34761cd0d48bf6028bdbb3c107da8f9c.setContent(html_2da8d1d68894837d90d3ede9a4501f24);
+        
+
+        marker_5eb6d46aa3d6c298052c366d46cfc3bd.bindPopup(popup_34761cd0d48bf6028bdbb3c107da8f9c)
+        ;
+
+        
+    
+    
+            marker_5eb6d46aa3d6c298052c366d46cfc3bd.bindTooltip(
+                `<div>
+                     Doyet
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_64166e9b81dbb5b6d3da1378dbb750a9 = L.marker(
+                [46.2886, 2.7319],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_1e054d121a9d3274c5bf7c9b48d6f24d = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_64166e9b81dbb5b6d3da1378dbb750a9.setIcon(icon_1e054d121a9d3274c5bf7c9b48d6f24d);
+        
+    
+        var popup_dea40d2069668dcb8c26efaf4a939eb3 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_e44c0d49c13bf4438b5655bd51265a3e = $(`<div id="html_e44c0d49c13bf4438b5655bd51265a3e" style="width: 100.0%; height: 100.0%;">Montvicq</div>`)[0];
+            popup_dea40d2069668dcb8c26efaf4a939eb3.setContent(html_e44c0d49c13bf4438b5655bd51265a3e);
+        
+
+        marker_64166e9b81dbb5b6d3da1378dbb750a9.bindPopup(popup_dea40d2069668dcb8c26efaf4a939eb3)
+        ;
+
+        
+    
+    
+            marker_64166e9b81dbb5b6d3da1378dbb750a9.bindTooltip(
+                `<div>
+                     Montvicq
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_b57efde5161bdcf94419e26156553c4d = L.marker(
+                [46.2933, 2.7408],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_0340b081465d6b4f28d2b1d773e0f2a7 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_b57efde5161bdcf94419e26156553c4d.setIcon(icon_0340b081465d6b4f28d2b1d773e0f2a7);
+        
+    
+        var popup_f285abb706502c04d6aa6899724efe2e = L.popup({"maxWidth": "100%"});
+
+        
+            var html_e7a8e95615735ece475274b23919fa39 = $(`<div id="html_e7a8e95615735ece475274b23919fa39" style="width: 100.0%; height: 100.0%;">Commentry</div>`)[0];
+            popup_f285abb706502c04d6aa6899724efe2e.setContent(html_e7a8e95615735ece475274b23919fa39);
+        
+
+        marker_b57efde5161bdcf94419e26156553c4d.bindPopup(popup_f285abb706502c04d6aa6899724efe2e)
+        ;
+
+        
+    
+    
+            marker_b57efde5161bdcf94419e26156553c4d.bindTooltip(
+                `<div>
+                     Commentry
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_103c11ad13e382a0ecfe08c45c69e231 = L.marker(
+                [46.2947, 2.6604],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_edc7d46c410c5e7f36fe13f3b7ad6cda = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_103c11ad13e382a0ecfe08c45c69e231.setIcon(icon_edc7d46c410c5e7f36fe13f3b7ad6cda);
+        
+    
+        var popup_9a9913d8b6efa58b9107414f090c2553 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_ca498d949dda8bc0d172a6e06e7bedab = $(`<div id="html_ca498d949dda8bc0d172a6e06e7bedab" style="width: 100.0%; height: 100.0%;">Néris-les-Bains</div>`)[0];
+            popup_9a9913d8b6efa58b9107414f090c2553.setContent(html_ca498d949dda8bc0d172a6e06e7bedab);
+        
+
+        marker_103c11ad13e382a0ecfe08c45c69e231.bindPopup(popup_9a9913d8b6efa58b9107414f090c2553)
+        ;
+
+        
+    
+    
+            marker_103c11ad13e382a0ecfe08c45c69e231.bindTooltip(
+                `<div>
+                     Néris-les-Bains
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_8c308a3f06cb3931229eab6f9b3bf48b = L.marker(
+                [46.1002, 3.1983],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_8f75430dc5ebed44710faddaa0623fe7 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_8c308a3f06cb3931229eab6f9b3bf48b.setIcon(icon_8f75430dc5ebed44710faddaa0623fe7);
+        
+    
+        var popup_c58303d4a780917a5fc7adb863eda815 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_ce97789e0c1701cd0b3c2820bb1898d9 = $(`<div id="html_ce97789e0c1701cd0b3c2820bb1898d9" style="width: 100.0%; height: 100.0%;">Gannat</div>`)[0];
+            popup_c58303d4a780917a5fc7adb863eda815.setContent(html_ce97789e0c1701cd0b3c2820bb1898d9);
+        
+
+        marker_8c308a3f06cb3931229eab6f9b3bf48b.bindPopup(popup_c58303d4a780917a5fc7adb863eda815)
+        ;
+
+        
+    
+    
+            marker_8c308a3f06cb3931229eab6f9b3bf48b.bindTooltip(
+                `<div>
+                     Gannat
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_9da382e758a932aa1f7bc2b57e1a511b = L.marker(
+                [46.1401, 3.1061],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_9fb20af3766ace269e190edd68e06496 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_9da382e758a932aa1f7bc2b57e1a511b.setIcon(icon_9fb20af3766ace269e190edd68e06496);
+        
+    
+        var popup_7ad623f3a6553b6990c689f0c9c998bf = L.popup({"maxWidth": "100%"});
+
+        
+            var html_6e74bf892446f4e83161ce20ec3021cc = $(`<div id="html_6e74bf892446f4e83161ce20ec3021cc" style="width: 100.0%; height: 100.0%;">Ébreuil</div>`)[0];
+            popup_7ad623f3a6553b6990c689f0c9c998bf.setContent(html_6e74bf892446f4e83161ce20ec3021cc);
+        
+
+        marker_9da382e758a932aa1f7bc2b57e1a511b.bindPopup(popup_7ad623f3a6553b6990c689f0c9c998bf)
+        ;
+
+        
+    
+    
+            marker_9da382e758a932aa1f7bc2b57e1a511b.bindTooltip(
+                `<div>
+                     Ébreuil
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_4d41481cd916065b594f7b3b6fa8e633 = L.marker(
+                [46.2473, 3.1446],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_9cdc4f0e9c3f4cda34b440edb09586b8 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_4d41481cd916065b594f7b3b6fa8e633.setIcon(icon_9cdc4f0e9c3f4cda34b440edb09586b8);
+        
+    
+        var popup_fcd47a86969e3e324121c5888337d896 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_88e63c4cb92245b7d93336a329f80d8f = $(`<div id="html_88e63c4cb92245b7d93336a329f80d8f" style="width: 100.0%; height: 100.0%;">Chantelle</div>`)[0];
+            popup_fcd47a86969e3e324121c5888337d896.setContent(html_88e63c4cb92245b7d93336a329f80d8f);
+        
+
+        marker_4d41481cd916065b594f7b3b6fa8e633.bindPopup(popup_fcd47a86969e3e324121c5888337d896)
+        ;
+
+        
+    
+    
+            marker_4d41481cd916065b594f7b3b6fa8e633.bindTooltip(
+                `<div>
+                     Chantelle
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_fdc9ade8a042060dc7bfe28e65cbaad8 = L.marker(
+                [46.3101, 3.2908],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_fe6f9087b1835e5c2280a1306522f49e = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_fdc9ade8a042060dc7bfe28e65cbaad8.setIcon(icon_fe6f9087b1835e5c2280a1306522f49e);
+        
+    
+        var popup_89e29bd6eaf4e7a637f61acd472ceea3 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_dd61e8c9769305e3de4483f6703e6f4d = $(`<div id="html_dd61e8c9769305e3de4483f6703e6f4d" style="width: 100.0%; height: 100.0%;">Saint-Pourçain-sur-Sioule</div>`)[0];
+            popup_89e29bd6eaf4e7a637f61acd472ceea3.setContent(html_dd61e8c9769305e3de4483f6703e6f4d);
+        
+
+        marker_fdc9ade8a042060dc7bfe28e65cbaad8.bindPopup(popup_89e29bd6eaf4e7a637f61acd472ceea3)
+        ;
+
+        
+    
+    
+            marker_fdc9ade8a042060dc7bfe28e65cbaad8.bindTooltip(
+                `<div>
+                     Saint-Pourçain-sur-Sioule
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_099d6b5c13f959d566cf84af7db96903 = L.marker(
+                [46.1685, 3.1428],
+                {}
+            ).addTo(map_2428f071395ac5a755fa3cb7aa40ff72);
+        
+    
+            var icon_85f1110ff8444cd8dc41d890389d626f = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_099d6b5c13f959d566cf84af7db96903.setIcon(icon_85f1110ff8444cd8dc41d890389d626f);
+        
+    
+        var popup_8bf2e00f707e3dd77b6c5e02f6cc0e9e = L.popup({"maxWidth": "100%"});
+
+        
+            var html_747e15cd493a50b61a21ed611bca1bea = $(`<div id="html_747e15cd493a50b61a21ed611bca1bea" style="width: 100.0%; height: 100.0%;">Saint-Bonnet-de-Rochefort</div>`)[0];
+            popup_8bf2e00f707e3dd77b6c5e02f6cc0e9e.setContent(html_747e15cd493a50b61a21ed611bca1bea);
+        
+
+        marker_099d6b5c13f959d566cf84af7db96903.bindPopup(popup_8bf2e00f707e3dd77b6c5e02f6cc0e9e)
+        ;
+
+        
+    
+    
+            marker_099d6b5c13f959d566cf84af7db96903.bindTooltip(
+                `<div>
+                     Saint-Bonnet-de-Rochefort
+                 </div>`,
+                {"sticky": true}
+            );
+        
+</script>
+</html>
